@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Accessibility Features</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      padding:30px 20px;
+      background:linear-gradient(to right,#f7fbff,#e0f0ff);
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background:#121212; color:#eee; }
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; width:100%;
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+      border-radius:0 0 20px 20px; margin-bottom:30px;
+    }
+    nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    header h2 { text-align:center; color:#1e3c72; font-size: clamp(1.8rem,3vw,2.4rem); margin-bottom:20px; }
+
+    .card {
+      background:white;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      padding:30px;
+      max-width:900px;
+      width:100%;
+      margin-bottom:30px;
+      text-align:center;
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px) rotateX(1deg); box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+    body.dark-mode .card { background:#1f1f1f; color:#eee; }
+
+    button {
+      margin:10px; padding:12px 20px; font-size:1rem;
+      border:none; border-radius:8px; cursor:pointer;
+      background:#1e3c72; color:white; transition:0.3s;
+    }
+    button:hover { background:#16325c; transform:translateY(-2px); }
+
+    #sampleText { font-size:1.2rem; margin-top:20px; }
+    footer { margin-top:40px; font-size:0.9rem; color:#555; text-align:center; }
+
+    #darkToggle {
+      position:fixed; bottom:20px; right:20px;
+      background:#1e3c72; color:white; border:none; border-radius:50%;
+      width:50px; height:50px; font-size:20px; cursor:pointer;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:background 0.3s; z-index:20;
+    }
+    #darkToggle:hover { background:#16325c; }
+
+    @media(max-width:768px){ nav ul{flex-wrap:wrap; gap:10px;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <header><h2>♿ AI Accessibility Features</h2></header>
+
+  <div class="card">
+    <h3>Text Resizing</h3>
+    <button onclick="resizeText(1.2)">Small</button>
+    <button onclick="resizeText(1.5)">Medium</button>
+    <button onclick="resizeText(1.8)">Large</button>
+    <p id="sampleText">This is a sample text that resizes according to your preference.</p>
+  </div>
+
+  <div class="card">
+    <h3>Voice Control (Web Speech API)</h3>
+    <button onclick="startVoice()">🎤 Start Listening</button>
+    <button onclick="stopVoice()">⏹ Stop Listening</button>
+    <p id="voiceResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>Adaptive UI</h3>
+    <p>The website automatically switches to dark mode at night.</p>
+    <button onclick="toggleDark()">Toggle Dark Mode</button>
+  </div>
+
+  <footer>&copy; 2025 AI vs Traditional UI Project</footer>
+
+  <button id="darkToggle">🌙</button>
+
+  <script>
+    // Dark mode toggle
+    function toggleDark() { document.body.classList.toggle("dark-mode"); }
+    const hour = new Date().getHours();
+    if(hour >= 18 || hour < 6) document.body.classList.add("dark-mode");
+
+    // Text resizing
+    function resizeText(size) { document.getElementById("sampleText").style.fontSize = size + "rem"; }
+
+    // Voice control
+    let recognition;
+    const voiceResult = document.getElementById("voiceResult");
+    if('webkitSpeechRecognition' in window){
+      recognition = new webkitSpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+      recognition.onresult = function(event){
+        let transcript = '';
+        for(let i = event.resultIndex; i < event.results.length; i++){
+          transcript += event.results[i][0].transcript;
+        }
+        voiceResult.textContent = "You said: " + transcript;
+      };
+    } else { voiceResult.textContent = "Voice control not supported in this browser."; }
+    function startVoice(){ if(recognition) recognition.start(); }
+    function stopVoice(){ if(recognition) recognition.stop(); }
+
+    // Dark mode toggle button
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+  </script>
+</body>
+</html>

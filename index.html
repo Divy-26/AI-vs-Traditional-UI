@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI vs Traditional UI – Experience Comparison</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: 'Segoe UI', sans-serif; overflow-x:hidden; background:#f7fbff; color:#222; transition: background 0.3s, color 0.3s;}
+    body.dark-mode { background:#121212; color:#eee; }
+
+    lottie-player#bg-animation { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity:0.4; pointer-events:none; }
+
+    nav { display:flex; justify-content:space-between; align-items:center; padding:15px 30px; background: rgba(30,60,114,0.9); color:white; position:sticky; top:0; z-index:10; backdrop-filter: blur(8px);}
+    nav ul { display:flex; gap:20px; list-style:none; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:color 0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    header { text-align:center; padding:60px 20px; }
+    header h1 { font-size: clamp(2rem,5vw,3rem); margin-bottom:10px; }
+    header p { font-size: clamp(1.1rem,2.5vw,1.4rem); opacity:0.9; }
+
+    main { max-width:1000px; margin:auto; padding:40px 20px; display:flex; flex-direction:column; gap:40px; }
+    .section { background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1); padding:30px; transition: transform 0.3s;}
+    .section:hover { transform: translateY(-5px); }
+    body.dark-mode .section { background:#1f1f1f; color:#eee; }
+
+    .cta { text-align:center; }
+    .start-btn { padding:15px 30px; background:#1e3c72; color:#fff; border-radius:10px; font-weight:bold; text-decoration:none; transition: background 0.3s, transform 0.3s; display:inline-block; }
+    .start-btn:hover { background:#16325c; transform: translateY(-3px); }
+
+    footer { text-align:center; padding:30px; font-size:0.9rem; }
+
+    #darkToggle { position:fixed; bottom:20px; right:20px; background:#1e3c72; color:white; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:background 0.3s; z-index:20; }
+    #darkToggle:hover { background:#16325c; }
+
+    /* Consent Modal */
+    #consentModal { position:fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.85); display:flex; justify-content:center; align-items:center; z-index:1000; color:white; flex-direction:column; padding:20px; }
+    #consentModal button { margin-top:15px; padding:12px 25px; border:none; border-radius:8px; font-size:1rem; background:#f9d342; color:#1e3c72; cursor:pointer; font-weight:bold;}
+  </style>
+</head>
+<body>
+  <!-- Background Animation -->
+  <lottie-player id="bg-animation"
+    src="https://lottie.host/embed/09ca4cf9-59b1-44e3-9567-08cb072e23ec/fV6dMH7H3R.lottie"
+    background="transparent" speed="1" loop autoplay>
+  </lottie-player>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>AI vs Traditional UI</h1>
+    <p>Experience Comparison – Human-Centered Design Meets Machine Intelligence</p>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="section">
+      <h2>Introduction</h2>
+      <p>
+        Explore the differences between traditional and AI-powered user interfaces, including personalization, adaptability, and transparency.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Project Goals</h2>
+      <ul>
+        <li>Compare user experience between static and adaptive interfaces</li>
+        <li>Understand user trust and transparency in AI</li>
+        <li>Analyze engagement and fairness metrics</li>
+        <li>Demonstrate accessibility and ethical design</li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <a href="demo.html" class="start-btn">Start the Demo</a>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 AI vs Traditional UI Project – All Rights Reserved</footer>
+
+  <!-- Dark Mode Toggle -->
+  <button id="darkToggle">🌙</button>
+
+  <!-- Consent Modal -->
+  <div id="consentModal">
+    <h2>📢 We Value Your Privacy</h2>
+    <p>Do you consent to anonymized data collection for AI personalization and research purposes?</p>
+    <button id="acceptConsent">I Consent</button>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Consent handling
+    const consentModal = document.getElementById('consentModal');
+    const acceptBtn = document.getElementById('acceptConsent');
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('userConsent', 'granted');
+      consentModal.style.display = 'none';
+    });
+    // Hide modal if already consented
+    if(localStorage.getItem('userConsent') === 'granted') consentModal.style.display='none';
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Survey Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin:0;
+      font-family:'Segoe UI', sans-serif;
+      background:linear-gradient(to right,#f1f9ff,#eaf3ff);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      padding:30px 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background:#121212; color:#eee; }
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; width:100%;
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+      border-radius:0 0 20px 20px; margin-bottom:30px;
+    }
+    nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    h2 { font-size: clamp(1.8rem,3vw,2.4rem); color:#1e3c72; margin-bottom:20px; text-align:center; }
+
+    .card {
+      background:white;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      padding:30px;
+      width:100%;
+      max-width:900px;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      perspective:1000px;
+      margin-bottom:30px;
+    }
+    .card:hover { transform: translateY(-5px) rotateX(1deg); box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+    body.dark-mode .card { background:#1f1f1f; color:#eee; }
+
+    canvas { width:100% !important; height:auto !important; }
+
+    footer { margin-top:40px; font-size:0.9rem; color:#555; text-align:center; }
+
+    .password-overlay {
+      position: fixed;
+      top:0; left:0;
+      width:100vw; height:100vh;
+      background: rgba(0,0,0,0.85);
+      color:white;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      z-index:9999;
+    }
+    .password-overlay input {
+      padding:10px 15px; font-size:1.2rem; border:none; border-radius:8px;
+      margin-top:10px; text-align:center;
+    }
+    .password-overlay button {
+      margin-top:10px; padding:10px 20px; font-size:1rem;
+      background:#1e3c72; color:white; border:none; border-radius:8px; cursor:pointer;
+    }
+
+    .hidden { display:none !important; }
+    #darkToggle {
+      position:fixed; bottom:20px; right:20px; background:#1e3c72;
+      color:white; border:none; border-radius:50%; width:50px; height:50px;
+      font-size:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      transition:background 0.3s; z-index:20;
+    }
+    #darkToggle:hover { background:#16325c; }
+
+    @media(max-width:768px){ .card{padding:20px;} nav ul{flex-wrap:wrap; gap:10px;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <!-- Password Overlay -->
+  <div class="password-overlay" id="passwordOverlay">
+    <h2>🔒 Enter Password to Access Dashboard</h2>
+    <input type="password" id="dashboardPassword" placeholder="Enter password..." />
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="errorMsg" style="color:red; display:none;">Incorrect password. Try again.</p>
+  </div>
+
+  <div id="dashboardContent" class="hidden">
+    <h2>📊 Survey Results & Engagement Metrics</h2>
+
+    <!-- Average Survey Scores -->
+    <div class="card">
+      <canvas id="surveyChart"></canvas>
+    </div>
+
+    <!-- Bias/Fairness Visualization -->
+    <div class="card">
+      <h3 style="text-align:center;">⚖️ AI Fairness Overview</h3>
+      <canvas id="biasChart"></canvas>
+    </div>
+
+    <!-- AI vs Traditional Engagement Comparison -->
+    <div class="card">
+      <h3 style="text-align:center;">📈 Engagement: AI vs Traditional UI</h3>
+      <canvas id="engagementChart"></canvas>
+    </div>
+
+    <footer>&copy; 2025 AI vs Traditional UI Project</footer>
+  </div>
+
+  <button id="darkToggle">🌙</button>
+
+  <script>
+    const CORRECT_PASSWORD = "admin123";
+
+    // Dark mode toggle
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Password check
+    function checkPassword() {
+      const input = document.getElementById("dashboardPassword").value;
+      const errorMsg = document.getElementById("errorMsg");
+      if(input === CORRECT_PASSWORD){
+        document.getElementById("passwordOverlay").classList.add("hidden");
+        document.getElementById("dashboardContent").classList.remove("hidden");
+        renderCharts();
+      } else { errorMsg.style.display = "block"; }
+    }
+
+    async function renderCharts(){
+      const response = await fetch('/get-feedback');
+      const data = await response.json();
+      const counts = data.length || 1;
+
+      // Survey chart
+      const surveyLabels = ["SUS1: Use Frequently","SUS2: Too Complex","Trust in AI","Fairness","Accessibility"];
+      const surveyScores = [0,0,0,0,0];
+      data.forEach(entry=>{
+        surveyScores[0]+=Number(entry.sus1||0);
+        surveyScores[1]+=Number(entry.sus2||0);
+        surveyScores[2]+=Number(entry.trust1||0);
+        surveyScores[3]+=Number(entry.fairness1||0);
+        surveyScores[4]+=Number(entry.access1||0);
+      });
+      const avgScores = surveyScores.map(s => +(s/counts).toFixed(2));
+      new Chart(document.getElementById("surveyChart").getContext("2d"),{
+        type:'bar',
+        data:{ labels:surveyLabels, datasets:[{label:"Average Score (1-5)", data:avgScores, backgroundColor:["#4e79a7","#f28e2c","#e15759","#76b7b2","#59a14f"], borderRadius:10, hoverBackgroundColor:["#3c5e8a","#d07a1e","#c24747","#5c9a98","#44863a"]}]},
+        options:{ responsive:true, scales:{y:{beginAtZero:true,max:5,ticks:{stepSize:1}}}, plugins:{legend:{display:false}, tooltip:{backgroundColor:"#1e3c72",titleColor:"#fff",bodyColor:"#fff"}}}
+      });
+
+      // Bias chart (simulated)
+      const ctxBias = document.getElementById("biasChart").getContext("2d");
+      const biasData = [Math.random()*5, Math.random()*5, Math.random()*5];
+      new Chart(ctxBias,{
+        type:'radar',
+        data:{ labels:["Gender","Age Group","Region"], datasets:[{label:"Bias Score (0=Fair,5=High)", data:biasData, backgroundColor:"rgba(225,23,35,0.2)", borderColor:"#e15759", borderWidth:2, pointBackgroundColor:"#e15759"}]},
+        options:{ responsive:true, scales:{r:{min:0,max:5,ticks:{stepSize:1}}}, plugins:{legend:{position:'top'}}}
+      });
+
+      // Engagement comparison chart (simulated)
+      new Chart(document.getElementById("engagementChart").getContext("2d"),{
+        type:'bar',
+        data:{ labels:["Traditional UI","AI UI"], datasets:[{label:"Avg Time-on-Task (min)", data:[3,5], backgroundColor:["#4e79a7","#e15759"], borderRadius:10}]},
+        options:{ responsive:true, scales:{y:{beginAtZero:true}}, plugins:{legend:{display:false}}}
+      });
+    }
+  </script>
+</body>
+</html>

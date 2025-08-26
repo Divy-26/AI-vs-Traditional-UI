@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Ethics & Transparency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right,#f7fbff,#e0f0ff);
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background:#121212; color:#eee; }
+
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; border-radius:0 0 20px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    .container { padding:40px; max-width:1000px; margin:auto; }
+    .card {
+      background:white; padding:30px; border-radius:20px;
+      margin-bottom:30px; box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      transition:transform 0.3s;
+    }
+    .card:hover { transform:translateY(-5px); }
+    body.dark-mode .card { background:#1f1f1f; }
+
+    button { padding:10px 15px; border:none; border-radius:8px; background:#1e3c72; color:white; cursor:pointer; transition:0.3s; }
+    button:hover { background:#16325c; }
+    .explain { display:none; margin-top:10px; padding:10px; background:#eef5ff; border-radius:10px; }
+    body.dark-mode .explain { background:#2a2a2a; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>⚖️ AI Ethics & Transparency</h2>
+
+    <div class="card">
+      <h3>Explainability Panel</h3>
+      <p>📄 Recommended: "AI-driven Personalization"</p>
+      <button onclick="toggleExplain()">Why?</button>
+      <div id="explainPanel" class="explain">This article is recommended because you showed interest in adaptive design concepts.</div>
+    </div>
+
+    <div class="card">
+      <h3>User Consent</h3>
+      <p>Control how your data is used for personalization.</p>
+      <label><input type="checkbox" id="consentToggle" /> I consent to data collection</label>
+    </div>
+
+    <div class="card">
+      <h3>Bias Testing Results</h3>
+      <canvas id="biasChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function toggleExplain(){
+      const panel = document.getElementById("explainPanel");
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+    // Bias visualization
+    const ctx = document.getElementById('biasChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Group A','Group B','Group C'],
+        datasets: [{ label:'Recommendation Rate (%)',
+          data:[80,65,72],
+          backgroundColor:['#1e3c72','#2a5298','#4f83cc'] }]
+      },
+      options:{responsive:true, plugins:{legend:{display:false}}}
+    });
+  </script>
+</body>
+</html>

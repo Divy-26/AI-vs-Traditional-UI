@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo – AI vs Traditional UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Demo-specific styling */
+    main { max-width:1200px; margin:auto; padding:40px 20px; display:flex; flex-direction:column; gap:40px; }
+    .demo-container { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+    .ui-panel { flex:1; min-width:300px; background:white; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.1); padding:20px; transition: transform 0.3s; }
+    .ui-panel:hover { transform: translateY(-5px); }
+    body.dark-mode .ui-panel { background:#1f1f1f; color:#eee; }
+    .recommendation { border:1px solid #e0eafc; border-radius:10px; padding:15px; margin-bottom:10px; background:linear-gradient(135deg,#f0f4ff,#d9e6ff); }
+    .recommendation button { margin-top:10px; padding:6px 12px; border:none; background:#1e3c72; color:white; border-radius:6px; cursor:pointer; }
+    .recommendation .explain-panel { display:none; margin-top:10px; background:#d9e6ff; padding:10px; border-radius:8px; }
+    body.dark-mode .recommendation .explain-panel { background:#2a2a2a; color:#eee; }
+    .engagement { margin-top:15px; font-size:0.9rem; opacity:0.85; }
+    #darkToggle { position:fixed; bottom:20px; right:20px; background:#1e3c72; color:white; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:background 0.3s; z-index:20; }
+    #darkToggle:hover { background:#16325c; }
+
+    /* Consent Modal */
+    #consentModal {
+      position:fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.85);
+      display:flex; justify-content:center; align-items:center; z-index:1000; color:white; flex-direction:column; padding:20px; border-radius:10px;
+    }
+    #consentModal button { margin-top:15px; padding:12px 25px; border:none; border-radius:8px; font-size:1rem; background:#f9d342; color:#1e3c72; cursor:pointer; font-weight:bold; transition:0.3s; }
+    #consentModal button:hover { transform:translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h2>AI vs Traditional UI – Interactive Demo</h2>
+    <p style="text-align:center;">Compare a traditional interface with an AI-powered adaptive interface side-by-side.</p>
+  </header>
+
+  <main>
+    <div class="demo-container">
+      <!-- Traditional UI Panel -->
+      <div class="ui-panel" id="traditionalUI">
+        <h3>Traditional UI</h3>
+        <div class="recommendation">📄 Article: Introduction to Interaction Design</div>
+        <div class="recommendation">📄 Article: Basic UI Patterns</div>
+        <div class="engagement">Simulated Engagement: Click-through 45%, Avg time 3min</div>
+      </div>
+
+      <!-- AI UI Panel -->
+      <div class="ui-panel" id="aiUI">
+        <h3>AI-Powered UI</h3>
+        <div id="aiContent"></div>
+        <div class="engagement" id="aiEngagement"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align:center; padding:20px;">&copy; 2025 AI vs Traditional UI Project</footer>
+
+  <button id="darkToggle">🌙</button>
+
+  <!-- Consent Modal -->
+  <div id="consentModal">
+    <h2>📢 Personalization Consent</h2>
+    <p>Do you allow AI to provide personalized recommendations based on your activity?</p>
+    <button id="acceptConsent">I Consent</button>
+    <button id="denyConsent">No, Thanks</button>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // AI recommendation logic
+    const consentModal = document.getElementById('consentModal');
+    const aiContent = document.getElementById('aiContent');
+    const aiEngagement = document.getElementById('aiEngagement');
+
+    function showAIRecommendations() {
+      aiContent.innerHTML = `
+        <div class="recommendation">
+          📄 Recommended: Advanced Interaction Design
+          <button onclick="toggleExplain(this)">Why?</button>
+          <div class="explain-panel">Recommended because you previously showed interest in similar topics.</div>
+        </div>
+        <div class="recommendation">
+          📄 Recommended: AI-driven Personalization
+          <button onclick="toggleExplain(this)">Why?</button>
+          <div class="explain-panel">Recommended to help you explore adaptive design concepts.</div>
+        </div>
+      `;
+      aiEngagement.textContent = "Simulated Engagement: Click-through 75%, Avg time 5min";
+    }
+
+    function toggleExplain(button){
+      const panel = button.nextElementSibling;
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Consent handling
+    const acceptBtn = document.getElementById('acceptConsent');
+    const denyBtn = document.getElementById('denyConsent');
+
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('userConsent', 'granted');
+      consentModal.style.display = 'none';
+      showAIRecommendations();
+    });
+
+    denyBtn.addEventListener('click', () => {
+      localStorage.setItem('userConsent', 'denied');
+      consentModal.style.display = 'none';
+      aiContent.innerHTML = "<p>Personalized recommendations are disabled.</p>";
+      aiEngagement.textContent = "Simulated Engagement: Click-through 50%, Avg time 3min";
+    });
+
+    // Check consent on load
+    const storedConsent = localStorage.getItem('userConsent');
+    if(storedConsent === 'granted'){
+      consentModal.style.display = 'none';
+      showAIRecommendations();
+    } else if(storedConsent === 'denied'){
+      consentModal.style.display = 'none';
+      aiContent.innerHTML = "<p>Personalized recommendations are disabled.</p>";
+      aiEngagement.textContent = "Simulated Engagement: Click-through 50%, Avg time 3min";
+    }
+  </script>
+
+</body>
+</html>

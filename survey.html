@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback Survey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body {
+      margin:0;
+      font-family:'Segoe UI', sans-serif;
+      background:linear-gradient(to right,#f7fbff,#e0f0ff);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background:#121212; color:#eee; }
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; width:100%;
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+      border-radius:0 0 20px 20px; margin-bottom:40px;
+    }
+    nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    .survey-card {
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.12);
+      width:90%;
+      max-width:700px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .survey-card:hover { transform: translateY(-5px) rotateX(1deg); box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+    body.dark-mode .survey-card { background:#1f1f1f; color:#eee; }
+
+    h2 { text-align:center; font-size: clamp(1.5rem,2.5vw,2.2rem); color:#1e3c72; margin-bottom:30px; }
+
+    form { display:flex; flex-direction:column; gap:25px; }
+    label { font-weight:500; color:#333; font-size: clamp(1rem,1.8vw,1.1rem); }
+    input[type="range"] { width:100%; }
+    .submit-btn { padding:12px 20px; font-size:1.1rem; background:#1e3c72; color:white; border:none; border-radius:10px; cursor:pointer; transition: background 0.3s, transform 0.2s;}
+    .submit-btn:hover { background:#16325c; transform:scale(1.03); }
+
+    @media(max-width:600px){
+      .survey-card{padding:25px;}
+      label{font-size:1rem;}
+      .submit-btn{font-size:1rem;}
+    }
+
+    #darkToggle { position:fixed; bottom:20px; right:20px; background:#1e3c72; color:white; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:background 0.3s; z-index:20; }
+    #darkToggle:hover { background:#16325c; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <div class="survey-card">
+    <h2>📝 Feedback Survey</h2>
+    <form id="surveyForm">
+      <!-- SUS Questions -->
+      <div>
+        <label for="sus1">1. I think I would like to use this system frequently.</label>
+        <input type="range" name="sus1" min="1" max="5" required />
+      </div>
+      <div>
+        <label for="sus2">2. I found the system unnecessarily complex.</label>
+        <input type="range" name="sus2" min="1" max="5" required />
+      </div>
+      <!-- Trust Question -->
+      <div>
+        <label for="trust1">3. I trust the AI interface to understand my needs.</label>
+        <input type="range" name="trust1" min="1" max="5" required />
+      </div>
+      <!-- Fairness Question -->
+      <div>
+        <label for="fairness1">4. I feel the AI recommendations are fair and unbiased.</label>
+        <input type="range" name="fairness1" min="1" max="5" required />
+      </div>
+      <!-- Accessibility Question -->
+      <div>
+        <label for="access1">5. I find the system accessible and easy to interact with.</label>
+        <input type="range" name="access1" min="1" max="5" required />
+      </div>
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
+  </div>
+
+  <button id="darkToggle">🌙</button>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Form submission
+    document.getElementById('surveyForm').onsubmit = async function(e){
+      e.preventDefault();
+      const formData = new FormData(this);
+      const payload = Object.fromEntries(formData.entries());
+      payload.userConsent = localStorage.getItem('userConsent') || 'denied';
+      await fetch('/submit-feedback', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      alert('🎉 Thank you for your feedback!');
+      window.location.href = '/dashboard';
+    };
+  </script>
+</body>
+</html>

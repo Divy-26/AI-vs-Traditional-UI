@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research Insights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { margin:0; font-family:'Segoe UI',sans-serif; background:linear-gradient(to right,#f7fbff,#e0f0ff);}
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; border-radius:0 0 20px 20px;
+    }
+    nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;}
+    nav a{color:white;text-decoration:none;font-weight:500;}
+    nav a:hover{color:#f9d342;}
+    .container{padding:40px;max-width:1000px;margin:auto;}
+    .chart-container{background:white;padding:20px;border-radius:20px;margin-bottom:30px;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+    h2{text-align:center;margin-bottom:30px;}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>📊 Research Insights</h2>
+
+    <div class="chart-container">
+      <h3>SUS Survey Results</h3>
+      <canvas id="susChart" height="120"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h3>AI vs Traditional UI – Engagement</h3>
+      <canvas id="engagementChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <script>
+    new Chart(document.getElementById('susChart'), {
+      type:'bar',
+      data:{ labels:['Q1','Q2','Q3'],
+        datasets:[{ label:'Average Score',
+          data:[4.2,3.8,4.5],
+          backgroundColor:['#1e3c72','#2a5298','#4f83cc']}]},
+      options:{ responsive:true, plugins:{legend:{display:false}} }
+    });
+
+    new Chart(document.getElementById('engagementChart'), {
+      type:'line',
+      data:{ labels:['Traditional UI','AI UI'],
+        datasets:[{ label:'Time on Task (min)',
+          data:[3.5,5.2],
+          borderColor:'#1e3c72', borderWidth:2, fill:false}]},
+      options:{ responsive:true }
+    });
+  </script>
+</body>
+</html>

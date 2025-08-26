@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Bias & Fairness Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      padding:30px 20px;
+      background:linear-gradient(to right,#f1f9ff,#eaf3ff);
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background:#121212; color:#eee; }
+
+    /* Navbar */
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; width:100%;
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+      border-radius:0 0 20px 20px; margin-bottom:30px;
+    }
+    nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+    nav a { text-decoration:none; color:white; font-weight:500; transition:0.3s; }
+    nav a:hover { color:#f9d342; }
+
+    header h2 { text-align:center; color:#1e3c72; font-size: clamp(1.8rem,3vw,2.4rem); margin-bottom:20px; }
+
+    .card {
+      background:white;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      padding:30px;
+      max-width:900px;
+      width:100%;
+      margin-bottom:30px;
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px) rotateX(1deg); box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+    body.dark-mode .card { background:#1f1f1f; color:#eee; }
+
+    canvas { width:100% !important; height:auto !important; }
+
+    footer { margin-top:40px; font-size:0.9rem; color:#555; text-align:center; }
+
+    #darkToggle {
+      position:fixed; bottom:20px; right:20px; background:#1e3c72;
+      color:white; border:none; border-radius:50%; width:50px; height:50px;
+      font-size:20px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      transition:background 0.3s; z-index:20;
+    }
+    #darkToggle:hover { background:#16325c; }
+
+    @media(max-width:768px){ nav ul{flex-wrap:wrap; gap:10px;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><strong>AI vs UI</strong></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="bias.html">Bias</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="ethics.html">Ethics</a></li>
+      <li><a href="research.html">Research</a></li>
+    </ul>
+  </nav>
+
+  <header><h2>⚖ AI Fairness & Bias</h2></header>
+
+  <div class="card">
+    <p>Explore potential biases in AI recommendations. Scores closer to 3 indicate neutral fairness, above 3 is favorable, below 3 may indicate bias.</p>
+    <canvas id="biasChart"></canvas>
+  </div>
+
+  <div class="card">
+    <p><strong>Legend:</strong> Red = Bias risk, Yellow = Neutral, Green = Fair</p>
+  </div>
+
+  <footer>&copy; 2025 AI vs Traditional UI Project</footer>
+
+  <button id="darkToggle">🌙</button>
+
+  <script>
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggleBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    async function renderBiasChart() {
+      const biasData = [
+        { group: "Group A", fairness: 4.2 },
+        { group: "Group B", fairness: 2.8 },
+        { group: "Group C", fairness: 3.5 },
+        { group: "Group D", fairness: 3.0 }
+      ];
+
+      const ctx = document.getElementById("biasChart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: biasData.map(d => d.group),
+          datasets: [{
+            label: "Average Fairness Score (1-5)",
+            data: biasData.map(d => d.fairness),
+            backgroundColor: biasData.map(d => d.fairness < 3 ? "#e15759" : d.fairness > 3.5 ? "#4e79a7" : "#f9d342"),
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { beginAtZero:true, max:5, stepSize:1 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor:"#1e3c72", titleColor:"#fff", bodyColor:"#fff" }
+          }
+        }
+      });
+    }
+
+    window.addEventListener("load", renderBiasChart);
+  </script>
+</body>
+</html>
